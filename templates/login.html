@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JuanVaPan - Iniciar Sesión</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <h1>🍞 JuanVaPan</h1>
+        <p style="text-align:center;color:#666;margin-bottom:20px;">Sistema de Gestión</p>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" name="username" placeholder="Ingrese su usuario" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password" placeholder="Ingrese su contraseña" required>
+            </div>
+            <button type="submit" class="btn" style="width:100%;">Iniciar Sesión</button>
+        </form>
+        <div id="error-message" class="error-message"></div>
+    </div>
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/auth.js"></script>
+</body>
+</html>

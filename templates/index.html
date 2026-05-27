@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JuanVaPan - Menú Principal</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>🍞 JuanVaPan</h1>
+        <nav>
+            <span id="user-display"></span>
+            <button class="logout-btn" onclick="logout()">Cerrar Sesión</button>
+        </nav>
+    </header>
+    <div class="container">
+        <div class="menu-grid">
+            <a href="/punto-venta" class="menu-card">
+                <h2>🛒 Punto de Venta</h2>
+                <p>Registrar ventas y gestionar el carrito</p>
+            </a>
+            <a href="/inventario" class="menu-card">
+                <h2>📦 Inventario</h2>
+                <p>Consultar stock y productos disponibles</p>
+            </a>
+        </div>
+    </div>
+    <script src="/static/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            const valid = await validateToken();
+            if (valid) {
+                const user = getUserInfo();
+                if (user) {
+                    document.getElementById('user-display').textContent = user.username + ' (' + user.rol + ')';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

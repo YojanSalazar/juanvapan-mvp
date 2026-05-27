@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JuanVaPan - Inventario</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>🍞 JuanVaPan</h1>
+        <nav>
+            <a href="/index">Menú</a>
+            <a href="/punto-venta">Punto de Venta</a>
+            <span id="user-display"></span>
+            <button class="logout-btn" onclick="logout()">Cerrar Sesión</button>
+        </nav>
+    </header>
+    <div class="container">
+        <h2>📦 Inventario</h2>
+        <div class="stats-bar">
+            <div class="stat-card">
+                <h3 id="total-products">0</h3>
+                <p>Total Productos</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="total-categories">0</h3>
+                <p>Categorías</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="low-stock-count">0</h3>
+                <p>Alertas Stock Bajo</p>
+            </div>
+        </div>
+        <div class="filters">
+            <select id="filter-categoria">
+                <option value="">Todas las categorías</option>
+            </select>
+            <input type="text" id="search-nombre" placeholder="Buscar por nombre...">
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                </tr>
+            </thead>
+            <tbody id="inventory-table"></tbody>
+        </table>
+    </div>
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/inventario.js"></script>
+</body>
+</html>

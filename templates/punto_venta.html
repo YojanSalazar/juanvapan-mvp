@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JuanVaPan - Punto de Venta</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>🍞 JuanVaPan</h1>
+        <nav>
+            <a href="/index">Menú</a>
+            <a href="/inventario">Inventario</a>
+            <span id="user-display"></span>
+            <button class="logout-btn" onclick="logout()">Cerrar Sesión</button>
+        </nav>
+    </header>
+    <div class="container">
+        <h2>🛒 Punto de Venta</h2>
+        <div class="main-layout">
+            <div class="products-panel">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Cantidad</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-table"></tbody>
+                </table>
+            </div>
+            <div class="cart-panel">
+                <h2>Carrito</h2>
+                <div id="cart-items"></div>
+                <div class="cart-total">Total: $<span id="cart-total">0.00</span></div>
+                <button id="complete-sale" class="btn" style="width:100%;margin-top:15px;">Completar Venta</button>
+            </div>
+        </div>
+    </div>
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/punto_venta.js"></script>
+</body>
+</html>
