@@ -1,29 +1,290 @@
 <!DOCTYPE html>
-<html lang="es">
+<html class="light" lang="es">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JuanVaPan - Iniciar Sesión</title>
-    <link rel="stylesheet" href="/static/css/style.css">
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>JuanVaPan - Acceso al Sistema</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .bakery-gradient {
+            background: linear-gradient(135deg, #fdf9e9 0%, #f2eede 100%);
+        }
+
+        .neomorphic-press:active {
+            box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.1), inset -2px -2px 5px rgba(255, 255, 255, 0.7);
+            transform: translateY(2px);
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#554336",
+                        "secondary": "#895033",
+                        "inverse-on-surface": "#f5f1e1",
+                        "secondary-fixed-dim": "#ffb694",
+                        "primary-fixed": "#ffdcc3",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#dedacb",
+                        "on-secondary-fixed-variant": "#6d391e",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface-bright": "#fdf9e9",
+                        "primary-container": "#b15f00",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#fffbff",
+                        "surface-tint": "#904d00",
+                        "on-secondary-container": "#794227",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "surface-variant": "#e6e3d3",
+                        "inverse-primary": "#ffb77d",
+                        "tertiary": "#825100",
+                        "inverse-surface": "#323126",
+                        "outline": "#887364",
+                        "tertiary-fixed": "#ffddb8",
+                        "surface-container-highest": "#e6e3d3",
+                        "surface": "#fdf9e9",
+                        "tertiary-container": "#a36700",
+                        "primary-fixed-dim": "#ffb77d",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#f2eede",
+                        "on-background": "#1c1c13",
+                        "secondary-fixed": "#ffdbcc",
+                        "on-error-container": "#93000a",
+                        "primary": "#8d4b00",
+                        "on-surface": "#1c1c13",
+                        "error-container": "#ffdad6",
+                        "background": "#fdf9e9",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#ece8d9",
+                        "on-primary-fixed": "#2f1500",
+                        "surface-container-low": "#f8f4e4",
+                        "on-tertiary-container": "#fffbff",
+                        "outline-variant": "#dbc2b0",
+                        "on-secondary-fixed": "#351000",
+                        "on-primary-fixed-variant": "#6e3900",
+                        "secondary-container": "#feb28f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "gutter": "16px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "workSans": ["Work Sans", "sans-serif"],
+                        "beVietnamPro": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
 </head>
-<body>
-    <div class="login-container">
-        <h1>🍞 JuanVaPan</h1>
-        <p style="text-align:center;color:#666;margin-bottom:20px;">Sistema de Gestión</p>
-        <form id="login-form">
-            <div class="form-group">
-                <label for="username">Usuario</label>
-                <input type="text" id="username" name="username" placeholder="Ingrese su usuario" required>
+
+<body
+    class="bg-background text-on-background font-workSans min-h-screen flex items-center justify-center p-margin-mobile">
+    <!-- Main Login Canvas -->
+    <div
+        class="w-full max-w-[1000px] grid md:grid-cols-2 bg-surface rounded-xl overflow-hidden shadow-sm border border-outline-variant">
+        <!-- Left Side: Visual Hero (Desktop Only) -->
+        <div class="hidden md:block relative overflow-hidden bg-primary-container">
+            <img alt="Artisanal bakery background"
+                class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-overlay"
+                data-alt="A warm, atmospheric photo of an artisanal bakery workshop with dusted flour on wooden surfaces and golden-brown sourdough loaves resting in the background. The lighting is soft and golden-hour style, emphasizing a cozy, dependable, and traditional craft aesthetic. The color palette is dominated by rich ambers, deep woody browns, and creamy off-whites, perfectly matching a premium bakery brand identity."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD13ZlTKXCdzMrhdloBjs6GNTz2hznrinv0B6ErCkarDm5OEupltXRRkmJAfO7DoKcf4APBmJjpL1kJDAbYYvq1qVJSkzen3KxgFdN2HyZcuvCIoS8o5SWZbujmUuQinwXlGtodUceS8o1JFqE83A6Rl3wyPupxhrgu1P7AzFL6ON4uN6yHAXIW7pz5uYNnVPkCNJqSDfxxvjqEYPMdVR741uq33QJVFA1-DZ4yUL12mHAnNP-IrttPK413FLXiIzd9680rR9Cv_Ksw">
+            <div
+                class="relative z-10 h-full flex flex-col justify-end p-lg bg-gradient-to-t from-primary/80 to-transparent">
+                <h1 class="font-beVietnamPro text-display-lg text-on-primary-container mb-xs">JuanVaPan</h1>
+                <p class="font-workSans text-body-lg text-on-primary-container opacity-90">Tradición artesanal en cada
+                    proceso digital.</p>
             </div>
-            <div class="form-group">
-                <label for="password">Contraseña</label>
-                <input type="password" id="password" name="password" placeholder="Ingrese su contraseña" required>
+        </div>
+        <!-- Right Side: Login Form -->
+        <div class="p-md md:p-xl flex flex-col justify-center bg-surface-container-lowest">
+            <!-- Logo for Mobile -->
+            <div class="md:hidden flex justify-center mb-md">
+                <span class="font-beVietnamPro text-headline-lg-mobile text-primary font-bold">JuanVaPan</span>
             </div>
-            <button type="submit" class="btn" style="width:100%;">Iniciar Sesión</button>
-        </form>
-        <div id="error-message" class="error-message"></div>
+            <div class="mb-lg">
+                <h2 class="font-beVietnamPro text-headline-lg text-on-surface mb-xs">Acceso al Sistema</h2>
+                <p class="font-workSans text-body-md text-on-surface-variant">Inicie sesión para gestionar su inventario
+                    y ventas.</p>
+            </div>
+            <form class="space-y-md" id="loginForm">
+                <!-- Username Field -->
+                <div class="space-y-xs">
+                    <label class="font-workSans text-label-md text-on-surface-variant flex items-center gap-2"
+                        for="username">
+                        <span class="material-symbols-outlined text-[18px]">person</span>
+                        Usuario
+                    </label>
+                    <input
+                        class="w-full h-[56px] px-4 rounded-lg bg-surface-container-low border-2 border-transparent focus:border-primary focus:ring-0 transition-all font-workSans text-body-md text-on-surface outline-none"
+                        id="username" name="username" placeholder="ej: admin" required="" type="text">
+                </div>
+                <!-- Password Field -->
+                <div class="space-y-xs">
+                    <label class="font-workSans text-label-md text-on-surface-variant flex items-center gap-2"
+                        for="password">
+                        <span class="material-symbols-outlined text-[18px]">lock</span>
+                        Contraseña
+                    </label>
+                    <div class="relative">
+                        <input
+                            class="w-full h-[56px] px-4 rounded-lg bg-surface-container-low border-2 border-transparent focus:border-primary focus:ring-0 transition-all font-workSans text-body-md text-on-surface outline-none"
+                            id="password" name="password" placeholder="••••••••" required="" type="password">
+                        <button
+                            class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors"
+                            onclick="togglePassword()" type="button">
+                            <span class="material-symbols-outlined" id="passwordIcon">visibility</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Error Message (Hidden by default) -->
+                <div class="hidden flex items-center gap-2 p-3 rounded-lg bg-error-container text-on-error-container border border-error/20"
+                    id="errorMessage">
+                    <span class="material-symbols-outlined">error</span>
+                    <p class="font-workSans text-label-md" id="error-text">Credenciales inválidas. Por favor, intente de nuevo.</p>
+                </div>
+                <!-- Action Button -->
+                <button
+                    class="w-full h-[56px] bg-primary text-on-primary font-beVietnamPro text-title-md rounded-lg shadow-sm hover:bg-primary-container transition-all neomorphic-press flex items-center justify-center gap-2 mt-lg"
+                    id="login-btn"
+                    type="submit">
+                    Iniciar Sesión
+                    <span class="material-symbols-outlined">login</span>
+                </button>
+                <div class="flex justify-between items-center pt-md">
+                    <a class="font-workSans text-label-sm text-primary hover:underline transition-all" href="#">¿Olvidó
+                        su contraseña?</a>
+
+                </div>
+            </form>
+            <!-- Footer Decorative Element -->
+            <div class="mt-xl flex items-center justify-center gap-2 opacity-30">
+                <div class="h-[1px] w-8 bg-on-surface-variant"></div>
+                <span class="material-symbols-outlined text-[20px]">bakery_dining</span>
+                <div class="h-[1px] w-8 bg-on-surface-variant"></div>
+            </div>
+        </div>
+    </div>
+    <!-- Background Flour Effect (Subtle Atmosphere) -->
+    <div aria-hidden="true" class="fixed inset-0 -z-10 pointer-events-none opacity-[0.03]">
+        <div class="absolute top-10 left-10 w-64 h-64 blur-3xl bg-primary rounded-full"></div>
+        <div class="absolute bottom-20 right-20 w-80 h-80 blur-3xl bg-secondary rounded-full"></div>
     </div>
     <script src="/static/js/app.js"></script>
-    <script src="/static/js/auth.js"></script>
+    <script>
+        // Password Visibility Toggle
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const icon = document.getElementById('passwordIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = 'visibility_off';
+            } else {
+                input.type = 'password';
+                icon.textContent = 'visibility';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // If already logged in, redirect
+            const token = localStorage.getItem('juanvapan_token');
+            if (token) {
+                window.location.href = '/index';
+                return;
+            }
+
+            const form = document.getElementById('loginForm');
+            const errorMsg = document.getElementById('errorMessage');
+            const errorText = document.getElementById('error-text');
+            const loginBtn = document.getElementById('login-btn');
+
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                errorMsg.classList.add('hidden');
+
+                const username = document.getElementById('username').value.trim();
+                const password = document.getElementById('password').value.trim();
+
+                if (!username || !password) {
+                    errorText.textContent = 'Ingrese usuario y contraseña';
+                    errorMsg.classList.remove('hidden');
+                    return;
+                }
+
+                // Visual feedback
+                loginBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> Cargando...';
+                loginBtn.disabled = true;
+
+                const result = await apiFetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                if (result.success) {
+                    localStorage.setItem('juanvapan_token', result.token);
+                    localStorage.setItem('juanvapan_user', JSON.stringify({
+                        username: result.username,
+                        rol: result.rol
+                    }));
+                    window.location.href = '/index';
+                } else {
+                    loginBtn.innerHTML = 'Iniciar Sesión <span class="material-symbols-outlined">login</span>';
+                    loginBtn.disabled = false;
+                    errorText.textContent = result.message || 'Credenciales inválidas';
+                    errorMsg.classList.remove('hidden');
+
+                    // Shake effect on error
+                    form.classList.add('translate-x-1');
+                    setTimeout(() => form.classList.remove('translate-x-1'), 100);
+                }
+            });
+        });
+    </script>
+
+
 </body>
+
 </html>

@@ -106,12 +106,12 @@ def insert_default_products():
 
     if count == 0:
         default_products = [
-            ('Masa Madre Artesanal', 'Panes', 8.50, 42),
-            ('Croissant de Mantequilla', 'Repostería', 3.25, 5),
-            ('Baguette Francesa', 'Panes', 4.00, 28),
-            ('Donut de Chocolate', 'Repostería', 2.75, 15),
-            ('Pan Integral', 'Panes', 5.00, 30),
-            ('Tarta de Fresa', 'Repostería', 15.00, 8),
+            ('Masa Madre Artesanal', 'Panes', 8500.0, 42),
+            ('Croissant de Mantequilla', 'Repostería', 3200.0, 5),
+            ('Baguette Francesa', 'Panes', 4000.0, 28),
+            ('Donut de Chocolate', 'Repostería', 2700.0, 15),
+            ('Pan Integral', 'Panes', 5000.0, 30),
+            ('Tarta de Fresa', 'Repostería', 15000.0, 8),
         ]
         for nombre, categoria, precio, stock in default_products:
             cursor.execute(

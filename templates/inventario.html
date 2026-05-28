@@ -1,56 +1,386 @@
 <!DOCTYPE html>
-<html lang="es">
+<html class="light" lang="es" style="">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JuanVaPan - Inventario</title>
-    <link rel="stylesheet" href="/static/css/style.css">
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>JuanVaPan | Gestión de Inventario</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#554336",
+                        "secondary": "#895033",
+                        "inverse-on-surface": "#f5f1e1",
+                        "secondary-fixed-dim": "#ffb694",
+                        "primary-fixed": "#ffdcc3",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#dedacb",
+                        "on-secondary-fixed-variant": "#6d391e",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface-bright": "#fdf9e9",
+                        "primary-container": "#b15f00",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#fffbff",
+                        "surface-tint": "#904d00",
+                        "on-secondary-container": "#794227",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "surface-variant": "#e6e3d3",
+                        "inverse-primary": "#ffb77d",
+                        "tertiary": "#825100",
+                        "inverse-surface": "#323126",
+                        "outline": "#887364",
+                        "tertiary-fixed": "#ffddb8",
+                        "surface-container-highest": "#e6e3d3",
+                        "surface": "#fdf9e9",
+                        "tertiary-container": "#a36700",
+                        "primary-fixed-dim": "#ffb77d",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#f2eede",
+                        "on-background": "#1c1c13",
+                        "secondary-fixed": "#ffdbcc",
+                        "on-error-container": "#93000a",
+                        "primary": "#8d4b00",
+                        "on-surface": "#1c1c13",
+                        "error-container": "#ffdad6",
+                        "background": "#fdf9e9",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#ece8d9",
+                        "on-primary-fixed": "#2f1500",
+                        "surface-container-low": "#f8f4e4",
+                        "on-tertiary-container": "#fffbff",
+                        "outline-variant": "#dbc2b0",
+                        "on-secondary-fixed": "#351000",
+                        "on-primary-fixed-variant": "#6e3900",
+                        "secondary-container": "#feb28f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "gutter": "16px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Work Sans", "sans-serif"],
+                        "display-lg": ["Be Vietnam Pro", "sans-serif"],
+                        "headline-lg-mobile": ["Be Vietnam Pro", "sans-serif"],
+                        "title-md": ["Work Sans", "sans-serif"],
+                        "label-sm": ["Work Sans", "sans-serif"],
+                        "body-lg": ["Work Sans", "sans-serif"],
+                        "body-md": ["Work Sans", "sans-serif"],
+                        "headline-lg": ["Be Vietnam Pro", "sans-serif"],
+                        "workSans": ["Work Sans", "sans-serif"],
+                        "beVietnamPro": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fdf9e9;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #dbc2b0;
+            border-radius: 10px;
+        }
+    </style>
 </head>
-<body>
-    <header>
-        <h1>🍞 JuanVaPan</h1>
-        <nav>
-            <a href="/index">Menú</a>
-            <a href="/punto-venta">Punto de Venta</a>
-            <span id="user-display"></span>
-            <button class="logout-btn" onclick="logout()">Cerrar Sesión</button>
-        </nav>
+
+<body class="flex flex-col min-h-screen text-on-surface">
+    <!-- TopNavBar -->
+    <header
+        class="flex justify-between items-center w-full px-margin-desktop h-16 bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline z-40">
+        <div class="flex items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+                    <span class="material-symbols-outlined text-[20px]">bakery_dining</span>
+                </div>
+                <a href="/index" class="text-title-md font-headline-lg text-primary leading-tight hidden sm:block hover:underline">JuanVaPan</a>
+            </div>
+            <div class="h-6 w-px bg-outline-variant mx-2"></div>
+            <h2 class="font-title-md text-title-md font-beVietnamPro text-on-surface">Gestión de Inventario</h2>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="relative group hidden sm:block">
+                <span
+                    class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-body-md">search</span>
+                <input id="search-nombre"
+                    class="bg-surface-container-high border-none rounded-full py-2 pl-10 pr-4 w-64 text-body-md focus:ring-2 focus:ring-primary transition-all"
+                    placeholder="Buscar en inventario..." type="text">
+            </div>
+            <div class="flex gap-2">
+                <a href="/punto-venta" class="p-2 rounded-full hover:bg-surface-container-high transition-colors" title="Punto de Venta">
+                    <span class="material-symbols-outlined text-on-surface-variant">shopping_cart</span>
+                </a>
+                <button class="p-2 rounded-full hover:bg-surface-container-high transition-colors" onclick="logout()" title="Cerrar Sesión">
+                    <span class="material-symbols-outlined text-on-surface-variant">logout</span>
+                </button>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-secondary-container overflow-hidden border border-outline-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px] text-on-secondary-container">person</span>
+            </div>
+        </div>
     </header>
-    <div class="container">
-        <h2>📦 Inventario</h2>
-        <div class="stats-bar">
-            <div class="stat-card">
-                <h3 id="total-products">0</h3>
-                <p>Total Productos</p>
+    <!-- Main Canvas -->
+    <main class="flex-1 flex flex-col min-w-0 bg-surface">
+        <!-- Content Area -->
+        <div class="max-w-7xl w-full mx-auto flex-1 overflow-y-auto custom-scrollbar p-md flex flex-col gap-md">
+            <!-- Quick Stats / Bento Header -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                <div class="bg-white p-6 rounded-xl border border-outline-variant flex flex-col gap-2">
+                    <span class="text-label-md font-label-md text-on-surface-variant">Total Artículos</span>
+                    <span class="text-headline-lg font-headline-lg text-primary" id="stat-total">0</span>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-outline-variant flex flex-col gap-2">
+                    <span class="text-label-md font-label-md text-on-surface-variant">Alertas de Stock Bajo</span>
+                    <span class="text-headline-lg font-headline-lg text-error" id="stat-low-stock">0</span>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-outline-variant flex flex-col gap-2">
+                    <span class="text-label-md font-label-md text-on-surface-variant">Categorías Activas</span>
+                    <span class="text-headline-lg font-headline-lg text-secondary" id="stat-categories">0</span>
+                </div>
             </div>
-            <div class="stat-card">
-                <h3 id="total-categories">0</h3>
-                <p>Categorías</p>
+            <!-- Filters & Controls -->
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="flex gap-2">
+                    <div class="relative">
+                        <select id="filter-categoria"
+                            class="flex items-center gap-2 px-4 py-2 bg-white border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container transition-all appearance-none pr-10 cursor-pointer">
+                            <option value="">Todas las Categorías</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <a href="/punto-venta"
+                        class="flex items-center gap-2 px-6 py-2 bg-primary text-white rounded-lg font-label-md text-label-md shadow-md hover:brightness-110 active:scale-95 transition-all">
+                        <span class="material-symbols-outlined text-[18px]">shopping_cart</span>
+                        Ir a Punto de Venta
+                    </a>
+                </div>
             </div>
-            <div class="stat-card">
-                <h3 id="low-stock-count">0</h3>
-                <p>Alertas Stock Bajo</p>
+            <!-- Inventory Data Table -->
+            <div class="bg-white rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-surface-container-low border-b border-outline-variant">
+                        <tr>
+                            <th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Nombre del
+                                Producto</th>
+                            <th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Categoría</th>
+                            <th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Precio</th>
+                            <th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Stock Disponible
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant" id="inventory-table">
+                        <!-- Rows rendered dynamically -->
+                    </tbody>
+                </table>
+                <!-- Footer -->
+                <div
+                    class="bg-surface-container-low px-6 py-4 flex items-center justify-between border-t border-outline-variant">
+                    <span class="text-label-md font-label-md text-on-surface-variant" id="table-footer">Cargando inventario...</span>
+                </div>
             </div>
         </div>
-        <div class="filters">
-            <select id="filter-categoria">
-                <option value="">Todas las categorías</option>
-            </select>
-            <input type="text" id="search-nombre" placeholder="Buscar por nombre...">
-        </div>
-        <table>
-            <thead>
-                <tr>
-                    <th>Producto</th>
-                    <th>Categoría</th>
-                    <th>Precio</th>
-                    <th>Stock</th>
-                </tr>
-            </thead>
-            <tbody id="inventory-table"></tbody>
-        </table>
-    </div>
+    </main>
     <script src="/static/js/app.js"></script>
-    <script src="/static/js/inventario.js"></script>
+    <script>
+        const formatCOP = (value) => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(value);
+
+        let inventoryData = [];
+        let categoriesPopulated = false;
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            const valid = await validateToken();
+            if (!valid) return;
+
+            document.getElementById('filter-categoria').addEventListener('change', renderInventory);
+            document.getElementById('search-nombre').addEventListener('input', renderInventory);
+
+            await loadInventory();
+
+            // Auto-refresh every 5 seconds
+            setInterval(async function() {
+                const result = await apiFetch('/api/inventario');
+                if (result.success) {
+                    inventoryData = result.data;
+                    updateStats();
+                    renderInventory();
+                }
+            }, 5000);
+        });
+
+        async function loadInventory() {
+            const result = await apiFetch('/api/inventario');
+            if (result.success) {
+                inventoryData = result.data;
+                updateStats();
+                populateCategories();
+                renderInventory();
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('stat-total').textContent = inventoryData.length;
+
+            const categories = [...new Set(inventoryData.map(i => i.categoria))];
+            document.getElementById('stat-categories').textContent = categories.length;
+
+            const lowStock = inventoryData.filter(i => i.stock < 10).length;
+            document.getElementById('stat-low-stock').textContent = lowStock;
+        }
+
+        function populateCategories() {
+            if (categoriesPopulated) return;
+            const select = document.getElementById('filter-categoria');
+            const categories = [...new Set(inventoryData.map(i => i.categoria))].sort();
+
+            categories.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat;
+                option.textContent = cat;
+                select.appendChild(option);
+            });
+
+            categoriesPopulated = true;
+        }
+
+        function getFilteredData() {
+            const selectedCategory = document.getElementById('filter-categoria').value;
+            const searchText = document.getElementById('search-nombre').value.trim().toLowerCase();
+
+            return inventoryData.filter(item => {
+                let matchCategory = true;
+                let matchName = true;
+
+                if (selectedCategory) {
+                    matchCategory = item.categoria === selectedCategory;
+                }
+                if (searchText) {
+                    matchName = item.nombre.toLowerCase().includes(searchText);
+                }
+                return matchCategory && matchName;
+            });
+        }
+
+        function renderInventory() {
+            const filtered = getFilteredData();
+            const tbody = document.getElementById('inventory-table');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="px-6 py-12 text-center text-on-surface-variant">No se encontraron productos</td></tr>';
+                document.getElementById('table-footer').textContent = 'Sin resultados';
+                return;
+            }
+
+            const maxStock = Math.max(...inventoryData.map(i => i.stock), 1);
+
+            tbody.innerHTML = filtered.map(item => {
+                const isLow = item.stock < 10;
+                const barPercent = Math.round((item.stock / maxStock) * 100);
+                const barColor = isLow ? 'bg-error' : 'bg-primary';
+                const rowBg = isLow ? 'bg-error-container/10' : '';
+                const stockColor = isLow ? 'text-error font-bold' : '';
+
+                let nameExtra = '';
+                if (isLow) {
+                    nameExtra = `<div class="flex items-center gap-1 text-error text-[10px] font-bold">
+                        <span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+                        STOCK BAJO
+                    </div>`;
+                }
+
+                return `
+                <tr class="hover:bg-surface-container-lowest transition-colors group ${rowBg}">
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded bg-surface-variant overflow-hidden flex items-center justify-center">
+                                <span class="material-symbols-outlined text-on-surface-variant">bakery_dining</span>
+                            </div>
+                            <div>
+                                <span class="font-title-md text-on-surface font-workSans">${item.nombre}</span>
+                                ${nameExtra}
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="px-3 py-1 bg-surface-variant text-on-surface-variant rounded-full text-label-sm font-label-sm">${item.categoria}</span>
+                    </td>
+                    <td class="px-6 py-4 font-body-md text-body-md font-workSans">${formatCOP(item.precio)}</td>
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-32 h-2 bg-surface-container rounded-full overflow-hidden">
+                                <div class="${barColor} h-full" style="width: ${barPercent}%;"></div>
+                            </div>
+                            <span class="font-body-md text-body-md font-workSans ${stockColor}">${item.stock} unidades</span>
+                        </div>
+                    </td>
+                </tr>`;
+            }).join('');
+
+            document.getElementById('table-footer').textContent = `Mostrando ${filtered.length} de ${inventoryData.length} productos`;
+        }
+
+        // Search Bar Focus Effect
+        const searchInput = document.getElementById('search-nombre');
+        if (searchInput) {
+            searchInput.addEventListener('focus', () => {
+                searchInput.parentElement.classList.add('scale-105');
+            });
+            searchInput.addEventListener('blur', () => {
+                searchInput.parentElement.classList.remove('scale-105');
+            });
+        }
+    </script>
+
+
 </body>
+
 </html>
