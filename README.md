@@ -23,11 +23,6 @@ Se abrirá automáticamente en el navegador en `http://localhost:5000`.
 
 ## Usuarios por defecto
 
-| Usuario | Contraseña | Rol    |
-|---------|-----------|--------|
-| admin   | admin123  | admin  |
-| cajero1 | cajero123 | cajero |
-
 ## Funcionalidades
 
 - **Login**: Autenticación con usuario y contraseña
